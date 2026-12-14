@@ -35,13 +35,10 @@ public class ProductColor : MonoBehaviour
 
     private void CheckBox(bool correct)
     {
-        if (correct)
+        ProductSpawner spawner = FindAnyObjectByType<ProductSpawner>();
+        if (spawner != null)
         {
-            Debug.Log("Товар попал в нужную коробку!");
-        }
-        else
-        {
-            Debug.Log("Не тот цвет коробки!");
+            spawner.OnProductDelivered(correct);
         }
 
         Destroy(gameObject);
