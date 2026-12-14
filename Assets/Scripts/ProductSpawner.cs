@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class ProductSpawner : MonoBehaviour
 {
@@ -12,8 +13,11 @@ public class ProductSpawner : MonoBehaviour
     public SurfaceEffector2D conveyorBelt;
     public float speedStep = 0.5f;
 
+    public TMP_Text statsText;
+
     void Start()
     {
+        UpdateUI();
         SpawnProduct();
     }
 
@@ -27,25 +31,25 @@ public class ProductSpawner : MonoBehaviour
         if (isCorrect)
         {
             score++;
-            if (conveyorBelt != null)
-            {
-                conveyorBelt.speed += speedStep;
-            }
-            Debug.Log("Очки: " + score + " | Скорость: " + conveyorBelt.speed);
+            conveyorBelt.speed += speedStep;
         }
         else
         {
             lives--;
-            Debug.Log("Ошибка! Жизней осталось: " + lives);
 
             if (lives <= 0)
             {
-                Debug.Log("Игра окончена!");
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
                 return;
             }
         }
 
+        UpdateUI();
         SpawnProduct();
+    }
+
+    void UpdateUI()
+    {
+        statsText.text = "Очки: " + score + "\nЖизни: " + lives;
     }
 }
