@@ -960,7 +960,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 833721077}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1785863735}
+        m_TargetAssemblyTypeName: ProductSpawner, Assembly-CSharp
+        m_MethodName: RestartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &833721077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1420,6 +1432,8 @@ MonoBehaviour:
   conveyorBelt: {fileID: 323051296}
   speedStep: 0.5
   statsText: {fileID: 1336008034}
+  gameOverPanel: {fileID: 482465028}
+  finalScoreText: {fileID: 638253533}
 --- !u!1 &2128080052
 GameObject:
   m_ObjectHideFlags: 0
